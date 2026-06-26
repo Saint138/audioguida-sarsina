@@ -1,0 +1,18 @@
+IMMAGINI — Audioguida di Sarsina
+=================================
+
+Metti qui dentro le foto delle tappe, con ESATTAMENTE questi nomi:
+
+  basilica.jpg     -> Basilica di San Vicinio (facciata o interno)
+  catena.jpg       -> La catena di San Vicinio (la reliquia)
+  museo.jpg        -> Museo Archeologico (es. Mausoleo di Rufus o un mosaico)
+  plauto.jpg       -> Piazza Plauto / statua o busto di Plauto
+  stemma.png       -> Stemma del Comune di Sarsina (per la testata) — facoltativo
+
+Consigli:
+- Formato orizzontale (paesaggio), almeno 1200 px di larghezza.
+- Va bene .jpg per le foto. Per lo stemma usa .png con sfondo trasparente.
+- Se una foto manca, la pagina semplicemente non la mostra (la demo funziona
+  lo stesso): nessun riquadro rotto.
+- Per una demo del Comune usa foto tue o con licenza d'uso, per evitare
+  problemi di diritti d'autore.

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b4ea2">
+<title>Sarsina · Audioguida del Comune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#0b4ea2;          /* blu istituzionale */
+    --blu-scuro:#08326a;
+    --blu-chiaro:#1c6fc0;
+    --ink:#1b2733;
+    --slate:#56657a;
+    --bg:#eef2f7;
+    --bg-2:#e3eaf3;
+    --card:#ffffff;
+    --line:#d8e0ec;
+    --gold:#a4863c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Titillium Web',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 50% -10%, #f6f9fc 0%, var(--bg) 60%, var(--bg-2) 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- TESTATA COMUNE (stile PA) ---------- */
+  .topbar{background:var(--blu-scuro);color:#dce7f5}
+  .topbar .inner{
+    max-width:900px;margin:0 auto;padding:7px 20px;
+    font-size:11.5px;letter-spacing:.04em;display:flex;
+    justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .topbar a{color:#fff;text-decoration:none;opacity:.9}
+  .masthead{background:var(--blu);color:#fff;border-bottom:3px solid var(--gold)}
+  .masthead .inner{
+    max-width:900px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;gap:15px;
+  }
+  .crest{
+    width:46px;height:46px;flex-shrink:0;object-fit:contain;
+    background:rgba(255,255,255,.12);border-radius:8px;padding:4px;
+  }
+  .ente{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;line-height:1;letter-spacing:.02em}
+  .ente-sub{font-size:12px;opacity:.85;margin-top:2px;letter-spacing:.02em}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+  /* ---------- HOME ---------- */
+  header.home{
+    text-align:center;padding:40px 0 28px;border-bottom:2px solid var(--blu);
+  }
+  .eyebrow{
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--blu);font-weight:700;margin-bottom:12px;
+  }
+  header.home h1{
+    font-family:'Cormorant Garamond',serif;font-weight:700;
+    font-size:clamp(42px,12vw,68px);letter-spacing:.12em;line-height:.95;color:var(--ink);
+  }
+  header.home .sub{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+    font-size:clamp(17px,4.5vw,22px);color:var(--slate);margin-top:8px;
+  }
+  .intro{
+    font-size:15px;line-height:1.65;color:var(--slate);
+    max-width:540px;margin:26px auto 6px;text-align:center;
+  }
+
+  .lang-bar{
+    display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px 0 6px;
+  }
+  .lang-bar button{
+    font-family:inherit;font-size:12.5px;letter-spacing:.04em;cursor:pointer;font-weight:600;
+    border:1px solid var(--line);background:var(--card);color:var(--slate);
+    border-radius:999px;padding:7px 15px;transition:all .15s;
+  }
+  .lang-bar button[aria-pressed="true"]{
+    background:var(--blu);color:#fff;border-color:var(--blu);
+  }
+  .lang-bar button:hover{border-color:var(--blu-chiaro)}
+
+  .stops-label{
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--slate);
+    font-weight:700;margin:36px 0 16px;text-align:center;
+  }
+  .stops{display:flex;flex-direction:column;gap:14px}
+  .stop-card{
+    display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;transition:all .16s;width:100%;font-family:inherit;overflow:hidden;
+  }
+  .stop-card:hover{transform:translateY(-2px);border-color:var(--blu-chiaro);
+    box-shadow:0 8px 22px rgba(11,78,162,.12)}
+  .card-thumb{
+    width:74px;height:74px;flex-shrink:0;object-fit:cover;border-radius:10px;
+    background:var(--bg-2);
+  }
+  .num{
+    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:30px;
+    color:var(--blu);width:40px;flex-shrink:0;text-align:center;line-height:1;
+  }
+  .stop-card .meta{flex:1}
+  .stop-card .meta h3{
+    font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;
+    color:var(--ink);line-height:1.1;margin-bottom:3px;
+  }
+  .stop-card .meta p{font-size:13px;color:var(--slate);line-height:1.4}
+  .stop-card .arrow{color:var(--blu-chiaro);flex-shrink:0}
+
+  .home-foot{
+    text-align:center;font-size:12px;color:var(--slate);line-height:1.6;
+    margin-top:42px;padding-top:22px;border-top:1px solid var(--line);
+  }
+
+  /* ---------- PAGINA TAPPA ---------- */
+  .stop-view{display:none;padding-top:22px}
+  .stop-view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .back{
+    display:inline-flex;align-items:center;gap:7px;background:none;border:none;
+    font-family:inherit;font-size:13px;color:var(--slate);cursor:pointer;font-weight:600;
+    padding:8px 0;margin-bottom:6px;
+  }
+  .back:hover{color:var(--ink)}
+
+  .stop-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  .stop-head .kicker{
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--blu);font-weight:700;margin-bottom:8px;
+  }
+  .stop-head h2{
+    font-family:'Cormorant Garamond',serif;font-weight:700;
+    font-size:clamp(30px,8vw,44px);line-height:1.02;color:var(--ink);
+  }
+
+  /* immagine della tappa */
+  figure.stop-img{margin:20px 0 4px;display:none}
+  figure.stop-img.show{display:block}
+  figure.stop-img img{
+    width:100%;height:auto;max-height:380px;object-fit:cover;
+    border-radius:14px;border:1px solid var(--line);display:block;
+    box-shadow:0 10px 28px rgba(8,50,106,.10);
+  }
+  figure.stop-img figcaption{
+    font-size:12px;color:var(--slate);font-style:italic;
+    margin-top:8px;text-align:center;
+  }
+
+  .player{
+    background:var(--blu-scuro);border-radius:16px;padding:16px 18px 14px;margin:22px 0 10px;
+  }
+  .player-controls{display:flex;align-items:center;gap:10px}
+  .play-btn{
+    width:52px;height:52px;border-radius:50%;flex-shrink:0;cursor:pointer;
+    border:none;background:var(--blu-chiaro);color:#fff;display:flex;
+    align-items:center;justify-content:center;transition:background .15s;
+  }
+  .play-btn:hover{background:#2a82d6}
+  .ctrl{
+    width:40px;height:40px;border-radius:50%;flex-shrink:0;cursor:pointer;
+    border:1px solid rgba(255,255,255,.25);background:transparent;color:#eaf1fa;
+    display:flex;align-items:center;justify-content:center;position:relative;transition:all .15s;
+  }
+  .ctrl:hover{background:rgba(255,255,255,.12)}
+  .ctrl .sec{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-42%);
+    font-size:8.5px;font-weight:700;letter-spacing:-.3px;
+  }
+  .time{
+    margin-left:auto;color:#cfe0f2;font-size:12.5px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .pstate{margin-top:11px;color:#eaf1fa;line-height:1.35}
+  .pstate strong{
+    display:block;font-family:'Cormorant Garamond',serif;font-size:17px;
+    font-weight:600;letter-spacing:.01em;
+  }
+  .pstate span{color:#a9c2e0;font-size:12px}
+  .progress{
+    position:relative;height:7px;background:rgba(255,255,255,.18);border-radius:4px;
+    margin:13px 0 4px;cursor:pointer;touch-action:none;
+  }
+  .progress-fill{
+    position:absolute;left:0;top:0;height:100%;width:0%;background:var(--gold);border-radius:4px;
+  }
+  .progress-thumb{
+    position:absolute;top:50%;left:0%;width:14px;height:14px;border-radius:50%;
+    background:#fff;border:2px solid var(--gold);transform:translate(-50%,-50%);
+    box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none;
+  }
+  /* capitoli (stile YouTube) */
+  .chapters{margin:16px 0 4px;display:flex;flex-direction:column;gap:6px}
+  .chapters-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);
+    font-weight:700;margin:4px 0 4px;
+  }
+  .chapter{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;cursor:pointer;
+    font-family:inherit;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:10px 13px;color:var(--ink);transition:all .14s;
+  }
+  .chapter:hover{border-color:var(--blu-chiaro);background:#f7faff}
+  .chapter[aria-current="true"]{border-color:var(--blu);background:#eaf2fc}
+  .chapter .ci{
+    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:18px;color:var(--blu);
+    width:20px;text-align:center;flex-shrink:0;
+  }
+  .chapter .cl{flex:1;font-size:14.5px;font-weight:600}
+  .chapter .ct{font-size:12px;color:var(--slate);font-variant-numeric:tabular-nums;flex-shrink:0}
+  .chapter[aria-current="true"] .cl{color:var(--blu)}
+
+  .stop-lang{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 26px}
+  .stop-lang button{
+    font-family:inherit;font-size:12px;cursor:pointer;border:1px solid var(--line);font-weight:600;
+    background:var(--card);color:var(--slate);border-radius:999px;padding:6px 13px;transition:all .15s;
+  }
+  .stop-lang button[aria-pressed="true"]{background:var(--blu);color:#fff;border-color:var(--blu)}
+
+  .body-text p{
+    font-size:16.5px;line-height:1.72;color:#2a3744;margin-bottom:17px;
+  }
+  .body-text p:first-of-type::first-letter{
+    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:58px;
+    float:left;line-height:.78;padding:6px 12px 0 0;color:var(--blu);
+  }
+
+  .stop-nav{
+    display:flex;justify-content:space-between;gap:12px;
+    margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .stop-nav button{
+    flex:1;font-family:inherit;font-size:13px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;color:var(--ink);transition:all .15s;
+  }
+  .stop-nav button:hover:not(:disabled){border-color:var(--blu-chiaro)}
+  .stop-nav button:disabled{opacity:.35;cursor:default}
+  .stop-nav .lbl{display:block;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--slate);margin-bottom:3px}
+
+  .note{
+    font-size:11.5px;color:var(--slate);text-align:center;line-height:1.55;
+    margin-top:30px;
+  }
+  @media(max-width:480px){
+    .num{font-size:25px;width:34px}
+    .stop-card{padding:12px;gap:12px}
+    .card-thumb{width:60px;height:60px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TESTATA COMUNE ============ -->
+<header>
+  <div class="topbar">
+    <div class="inner">
+      <span>Comune di Sarsina · Unione dei Comuni Valle del Savio</span>
+      <a href="https://www.comune.sarsina.fc.it/" target="_blank" rel="noopener">comune.sarsina.fc.it</a>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="inner">
+      <img class="crest" src="img/stemma.png" alt="Stemma del Comune di Sarsina" onerror="this.style.display='none'">
+      <div>
+        <div class="ente">Comune di Sarsina</div>
+        <div class="ente-sub">Città di Plauto e di San Vicinio</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <header class="home">
+      <p class="eyebrow">Audioguida ufficiale</p>
+      <h1>SARSINA</h1>
+      <p class="sub">la città di Plauto e di San Vicinio</p>
+    </header>
+    <p class="intro" id="introText">Una passeggiata in quattro tappe tra duemila anni di storia. Scegli una tappa, oppure inquadra i codici che trovi lungo il percorso per ascoltare il racconto di ogni luogo.</p>
+
+    <div class="lang-bar" id="homeLang" role="group" aria-label="Lingua"></div>
+
+    <p class="stops-label" id="stopsLabel">Le tappe</p>
+    <div class="stops" id="stopsList"></div>
+
+    <p class="home-foot" id="homeFoot">
+      Audioguida dimostrativa · Le voci sono generate automaticamente dal dispositivo.<br>
+      Informazioni e orari aggiornati: www.comune.sarsina.fc.it · 0547 94901
+    </p>
+  </section>
+
+  <!-- ============ PAGINA TAPPA ============ -->
+  <section id="stop" class="stop-view">
+    <button class="back" id="backBtn">‹ <span id="backLbl">Tutte le tappe</span></button>
+    <div class="stop-head">
+      <p class="kicker" id="stopKicker"></p>
+      <h2 id="stopTitle"></h2>
+    </div>
+
+    <figure class="stop-img" id="stopFigure">
+      <img id="stopImg" alt="">
+      <figcaption id="stopCaption"></figcaption>
+    </figure>
+
+    <div class="player">
+      <div class="player-controls">
+        <button class="ctrl" id="back10" aria-label="Indietro 10 secondi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>
+          <span class="sec">10</span>
+        </button>
+        <button class="play-btn" id="playBtn" aria-label="Ascolta / Pausa">
+          <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="ctrl" id="fwd10" aria-label="Avanti 10 secondi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>
+          <span class="sec">10</span>
+        </button>
+        <button class="ctrl" id="stopBtn" aria-label="Ferma">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
+        <span class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></span>
+      </div>
+      <div class="progress" id="progressWrap">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+      <div class="pstate">
+        <strong id="playState">Ascolta il racconto</strong>
+        <span id="playHint">Tocca per avviare la voce guida</span>
+      </div>
+    </div>
+    <audio id="audioEl" preload="none"></audio>
+
+    <div class="chapters" id="chapters"></div>
+
+    <div class="stop-lang" id="stopLang" role="group" aria-label="Lingua"></div>
+
+    <div class="body-text" id="stopBody"></div>
+
+    <div class="stop-nav">
+      <button id="prevBtn"><span class="lbl">Precedente</span><span id="prevTitle"></span></button>
+      <button id="nextBtn"><span class="lbl">Successiva</span><span id="nextTitle"></span></button>
+    </div>
+
+    <p class="note" id="stopNote"></p>
+  </section>
+
+</div>
+
+<script>
+// ============================================================
+//  CONTENUTI  —  facili da modificare
+//  Per aggiungere una lingua: aggiungi la sigla in LANGS e i
+//  testi corrispondenti in ogni tappa (chiave = sigla lingua).
+//  "voice" indica la lingua per la voce sintetica del browser.
+//  "img"  è la foto della tappa (cartella img/). Se manca, viene nascosta.
+// ============================================================
+const LANGS = [
+  {code:"it", label:"Italiano", voice:"it-IT"},
+  {code:"en", label:"English",  voice:"en-GB"},
+];
+
+const UI = {
+  it:{intro:"Una passeggiata in quattro tappe tra duemila anni di storia. Scegli una tappa, oppure inquadra i codici che trovi lungo il percorso per ascoltare il racconto di ogni luogo.",
+      stops:"Le tappe", all:"Tutte le tappe", listen:"Ascolta il racconto",
+      hint:"Tocca per avviare la voce guida", playing:"In riproduzione…",
+      pause:"In pausa", prev:"Precedente", next:"Successiva",
+      foot:"Audioguida dimostrativa · Le voci sono generate automaticamente dal dispositivo.<br>Informazioni e orari aggiornati: www.comune.sarsina.fc.it · 0547 94901"},
+  en:{intro:"A four-stop walk through two thousand years of history. Pick a stop, or scan the codes you'll find along the way to hear the story of each place.",
+      stops:"The stops", all:"All stops", listen:"Play the story",
+      hint:"Tap to start the audio guide", playing:"Playing…",
+      pause:"Paused", prev:"Previous", next:"Next",
+      foot:"Demonstration audio guide · Voices are generated automatically by your device.<br>Up-to-date info: www.comune.sarsina.fc.it · 0547 94901"},
+};
+
+const STOPS = [
+  {
+    id:"basilica",
+    img:"img/basilica.jpg",
+    audio:{it:"audio/basilica_it.mp3", en:"audio/basilica_en.mp3"},
+    title:{it:"Basilica di San Vicinio", en:"Basilica of San Vicinio"},
+    short:{it:"Il cuore romanico di Sarsina, anno Mille", en:"Sarsina's Romanesque heart, around 1000 AD"},
+    chapters:{it:["La facciata","Il mosaico e la catena","L'interno","Cattedrale e pellegrinaggio"],
+              en:["The façade","The mosaic & the chain","Inside","Cathedral & pilgrimage"]},
+    kicker:{it:"Tappa 1 · Piazza Plauto", en:"Stop 1 · Piazza Plauto"},
+    note:{it:"È un luogo di culto attivo: ti chiediamo di visitarlo con rispetto, soprattutto durante le celebrazioni.",
+          en:"This is an active place of worship: please visit respectfully, especially during services."},
+    body:{
+      it:["Benvenuto in Piazza Plauto, davanti alla Basilica Concattedrale di San Vicinio, il cuore di Sarsina da oltre mille anni. La chiesa che vedi fu costruita in stile romanico intorno all'anno Mille, su strutture ancora più antiche, di epoca romana e paleocristiana. Alza lo sguardo verso la facciata: i mattoni hanno tonalità diverse, e quella varietà di colori racconta i molti rimaneggiamenti che la chiesa ha attraversato nei secoli.",
+          "Sopra il portale, nella lunetta, un mosaico raffigura San Vicinio con la mitria da vescovo e una catena: la stessa reliquia per cui, ancora oggi, pellegrini arrivano qui da tutta Europa. Ne parleremo alla prossima tappa.",
+          "Entra, se puoi, e lascia che l'interno ti accolga: è solenne e austero, con il soffitto a capriate di legno e la pianta a forma di croce latina. La navata centrale è larga esattamente il doppio di quelle laterali. Cerca l'ambone del dodicesimo secolo, il pulpito di pietra decorato con i simboli dei quattro evangelisti, e il fonte battesimale, ai cui angoli sporgono piccole teste di capro stilizzate.",
+          "La Basilica non è soltanto un monumento: è la cattedrale della diocesi di Cesena-Sarsina e un luogo di fede vivo, meta continua di pellegrinaggio."],
+      en:["Welcome to Piazza Plauto, in front of the Co-Cathedral Basilica of San Vicinio, the heart of Sarsina for over a thousand years. The church before you was built in Romanesque style around the year 1000, on even older Roman and early-Christian foundations. Look up at the façade: the bricks have different shades, and that variety tells the story of the many changes the church went through over the centuries.",
+          "Above the doorway, in the lunette, a mosaic shows Saint Vicinius with a bishop's mitre and a chain: the very relic that still draws pilgrims here from across Europe. We'll come to that at the next stop.",
+          "Step inside, if you can, and let the interior welcome you: solemn and austere, with a timber-truss ceiling and a Latin-cross plan. The central nave is exactly twice as wide as the side aisles. Look for the twelfth-century ambo, the stone pulpit carved with the symbols of the four evangelists, and the baptismal font, with small stylised goat heads at its corners.",
+          "The Basilica is not only a monument: it is the cathedral of the Cesena-Sarsina diocese and a living place of faith, a constant destination for pilgrims."]
+    }
+  },
+  {
+    id:"catena",
+    img:"img/catena.jpg",
+    audio:{it:"audio/catena_it.mp3", en:"audio/catena_en.mp3"},
+    title:{it:"La catena di San Vicinio", en:"The Chain of San Vicinio"},
+    short:{it:"La reliquia dei pellegrini", en:"The pilgrims' relic"},
+    chapters:{it:["La reliquia","Chi era San Vicinio","La benedizione","Il Cammino"],
+              en:["The relic","Who was San Vicinio","The blessing","The Path"]},
+    kicker:{it:"Tappa 2 · Basilica", en:"Stop 2 · Basilica"},
+    note:{it:"La benedizione è impartita da sacerdoti incaricati e non durante le Sante Messe. Per gli orari aggiornati rivolgiti al Santuario (0547 94818).",
+          en:"The blessing is given by appointed priests and not during Mass. For current times, contact the Sanctuary (+39 0547 94818)."},
+    body:{
+      it:["Sei davanti a ciò che rende Sarsina una meta di pellegrinaggio unica: la catena di San Vicinio.",
+          "Vicinio fu, secondo la tradizione, il primo vescovo di Sarsina, vissuto intorno al quarto secolo. Si racconta che, nei suoi momenti di preghiera e penitenza, portasse al collo un collare di ferro appesantito da una pietra, come gesto di umiltà e di sacrificio. Quel collare, custodito nella Basilica, è la celebre catena.",
+          "Da secoli i fedeli ricevono qui la benedizione con la catena: un sacerdote la pone per qualche istante al collo del pellegrino, accompagnando il gesto con un'invocazione al Santo. La tradizione attribuisce a questo rito una protezione contro il male, e per questo la catena è legata da sempre alle preghiere di liberazione e benedizione degli infermi. È un culto ininterrotto da oltre mille anni.",
+          "Da qui parte anche il Cammino di San Vicinio: oltre trecento chilometri in quattordici tappe, lungo le antiche vie che un tempo portavano i pellegrini fino a Roma."],
+      en:["You are standing before what makes Sarsina a truly unique place of pilgrimage: the chain of Saint Vicinius.",
+          "According to tradition, Vicinius was the first bishop of Sarsina, who lived around the fourth century. It is said that, in his moments of prayer and penance, he wore an iron collar weighed down by a stone, as a gesture of humility and sacrifice. That collar, kept in the Basilica, is the famous chain.",
+          "For centuries the faithful have received the blessing with the chain here: a priest places it for a few moments around the pilgrim's neck, with an invocation to the Saint. Tradition holds that this rite offers protection against evil, and so the chain has always been tied to prayers of deliverance and to blessings for the sick. It is a devotion unbroken for over a thousand years.",
+          "From here also begins the Path of San Vicinio: over three hundred kilometres in fourteen stages, along the ancient roads that once led pilgrims all the way to Rome."]
+    }
+  },
+  {
+    id:"museo",
+    img:"img/museo.jpg",
+    audio:{it:"audio/museo_it.mp3", en:"audio/museo_en.mp3"},
+    title:{it:"Museo Archeologico Nazionale", en:"National Archaeological Museum"},
+    short:{it:"La Sarsina romana, da poco riaperto", en:"Roman Sarsina, recently reopened"},
+    chapters:{it:["Il museo","Storia e scavi","Mausoleo e Dioniso","Attis ed Ercole"],
+              en:["The museum","History & excavations","Mausoleum & Dionysus","Attis & Hercules"]},
+    kicker:{it:"Tappa 3 · Via Cesio Sabino", en:"Stop 3 · Via Cesio Sabino"},
+    note:{it:"Verifica orari e giorni di apertura prima della visita sul sito del Comune.",
+          en:"Please check opening days and times on the town website before visiting."},
+    body:{
+      it:["Stai per entrare in uno dei musei archeologici più importanti dell'Italia settentrionale, da poco riaperto dopo un grande restauro. Quasi tutto ciò che vedrai è stato trovato qui, a Sarsina, e racconta la città romana di Sàssina, che fiorì tra l'età repubblicana e quella imperiale.",
+          "Il museo nacque nel milleottocentonovanta come raccolta comunale, e crebbe soprattutto grazie agli scavi della necropoli di Pian di Bezzo, sulla riva destra del fiume Savio, dove vennero alla luce monumenti funerari imponenti.",
+          "Il più spettacolare è il Mausoleo di Rufus: una torre funeraria alta quasi quattordici metri, della fine del primo secolo avanti Cristo, ricomposta pezzo per pezzo. È così imponente che il museo gli ha dedicato una sala intera. Davanti ad esso si apre il grande mosaico del Trionfo di Dioniso: misura quasi nove metri per sei e decorava la sala da pranzo di una ricca casa romana. Al centro, il dio Dioniso avanza trionfante su un carro trainato da tigri, circondato da Pan, da un satiro e da animali esotici.",
+          "Cerca poi la statua di Attis, una divinità di origine orientale, riconoscibile dal copricapo a punta, e non perderti il secondo mosaico, quello dell'Ercole ebbro, sorretto a fatica da un satiro. Questi tesori raccontano una Sarsina colta, ricca e collegata ai grandi traffici del Mediterraneo."],
+      en:["You are about to enter one of the most important archaeological museums in northern Italy, recently reopened after a major restoration. Almost everything you will see was found here in Sarsina, and tells the story of the Roman town of Sàssina, which flourished between the Republican and Imperial ages.",
+          "The museum began in 1890 as a town collection, and grew above all thanks to the excavations of the Pian di Bezzo necropolis, on the right bank of the river Savio, where imposing funerary monuments came to light.",
+          "The most spectacular is the Mausoleum of Rufus: a funerary tower almost fourteen metres high, from the end of the first century BC, reassembled piece by piece. It is so imposing that the museum devoted an entire room to it. Facing it is the great mosaic of the Triumph of Dionysus: almost nine metres by six, it decorated the dining room of a wealthy Roman house. At its centre, the god Dionysus rides in triumph on a chariot drawn by tigers, surrounded by Pan, a satyr and exotic animals.",
+          "Look too for the statue of Attis, a deity of eastern origin, recognisable by his pointed cap, and don't miss the second mosaic, the Drunken Hercules, held up with difficulty by a satyr. These treasures reveal a cultured, wealthy Sarsina, connected to the great trade of the Mediterranean."]
+    }
+  },
+  {
+    id:"plauto",
+    img:"img/plauto.jpg",
+    audio:{it:"audio/plauto_it.mp3", en:"audio/plauto_en.mp3"},
+    title:{it:"Piazza Plauto e Tito Maccio Plauto", en:"Piazza Plauto & Plautus"},
+    short:{it:"Il più grande commediografo di Roma", en:"Rome's greatest comic playwright"},
+    chapters:{it:["La piazza","La vita di Plauto","Il suo teatro","Il Festival oggi"],
+              en:["The square","Plautus's life","His theatre","The Festival today"]},
+    kicker:{it:"Tappa 4 · Piazza Tito Maccio Plauto", en:"Stop 4 · Piazza Tito Maccio Plauto"},
+    note:{it:"Ogni estate l'Arena Plautina ospita il Plautus Festival. Programma su www.comune.sarsina.fc.it.",
+          en:"Each summer the Arena Plautina hosts the Plautus Festival. Programme at www.comune.sarsina.fc.it."},
+    body:{
+      it:["Ti trovi in Piazza Tito Maccio Plauto, dedicata al cittadino più illustre di Sarsina: il più grande commediografo della Roma antica.",
+          "Plauto nacque qui, a Sàrsina, intorno al duecentocinquanta avanti Cristo, quando questa era una cittadina dell'Umbria romana. Da giovane lasciò le colline per Roma, dove lavorò nel mondo del teatro. La leggenda racconta che, dopo aver perso tutto in affari sfortunati, fu ridotto a girare la macina di un mulino, e che proprio in quegli anni difficili cominciò a scrivere commedie. Quelle commedie ebbero un successo travolgente.",
+          "Plauto inventò un teatro fatto di equivoci, scambi di persona, servi astuti che ingannano padroni avari, soldati spacconi e innamorati in difficoltà. Un teatro pensato per far ridere, con una lingua vivace, piena di giochi di parole. Di tutta la sua opera ci sono giunte ventuno commedie, tra cui i Menecmi, la storia di due gemelli scambiati che, duemila anni dopo, ispirò perfino Shakespeare.",
+          "La sua eredità è ancora viva: ogni estate, nell'Arena Plautina, va in scena il Plautus Festival, una delle più importanti rassegne di teatro classico d'Italia. Guardati intorno: questa piazza, con la Basilica da un lato e il borgo attorno, è il punto in cui la Sarsina romana e quella medievale si danno la mano."],
+      en:["You are in Piazza Tito Maccio Plauto, named after Sarsina's most illustrious citizen: the greatest comic playwright of ancient Rome.",
+          "Plautus was born here in Sàrsina, around 250 BC, when this was a small town of Roman Umbria. As a young man he left these hills for Rome, where he worked in the world of the theatre. Legend says that, after losing everything in unlucky business ventures, he was reduced to turning a mill's grindstone, and that in those hard years he began to write comedies. Those plays were a runaway success.",
+          "Plautus created a theatre of mistaken identities, cunning slaves who outwit miserly masters, braggart soldiers and lovers in trouble. A theatre meant to make people laugh, in a lively language full of wordplay. Twenty-one of his comedies survive, among them the Menaechmi, the tale of two swapped twins that, two thousand years later, even inspired Shakespeare.",
+          "His legacy is still alive: every summer the Arena Plautina stages the Plautus Festival, one of Italy's most important classical theatre seasons. Look around: this square, with the Basilica on one side and the old town all around, is where Roman Sarsina and medieval Sarsina meet."]
+    }
+  },
+];
+
+// ============================================================
+//  LOGICA
+// ============================================================
+let lang = "it";
+let current = null; // indice tappa o null = home
+
+const $ = id => document.getElementById(id);
+
+function buildLangButtons(container, onPick){
+  container.innerHTML = "";
+  LANGS.forEach(l=>{
+    const b=document.createElement("button");
+    b.textContent=l.label;
+    b.setAttribute("aria-pressed", l.code===lang);
+    b.onclick=()=>{lang=l.code; stopSpeak(); onPick();};
+    container.appendChild(b);
+  });
+}
+
+function renderHome(){
+  $("introText").textContent = UI[lang].intro;
+  $("stopsLabel").textContent = UI[lang].stops;
+  $("homeFoot").innerHTML = UI[lang].foot;
+  buildLangButtons($("homeLang"), ()=>{renderHome(); if(current!==null) renderStop(current);});
+  const list=$("stopsList"); list.innerHTML="";
+  STOPS.forEach((s,i)=>{
+    const card=document.createElement("button");
+    card.className="stop-card";
+    card.onclick=()=>goStop(i);
+    const thumb = s.img
+      ? `<img class="card-thumb" src="${s.img}" alt="" onerror="this.remove()">`
+      : "";
+    card.innerHTML=`${thumb}<span class="num">${i+1}</span>
+      <span class="meta"><h3>${s.title[lang]}</h3><p>${s.short[lang]}</p></span>
+      <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>`;
+    list.appendChild(card);
+  });
+}
+
+function renderStop(i){
+  const s=STOPS[i];
+  $("stopKicker").textContent=s.kicker[lang];
+  $("stopTitle").textContent=s.title[lang];
+  // immagine della tappa (con fallback se assente)
+  const fig=$("stopFigure"), img=$("stopImg");
+  if(s.img){
+    fig.classList.add("show");
+    img.alt=s.title[lang];
+    img.onerror=()=>fig.classList.remove("show");
+    img.src=s.img;
+    $("stopCaption").textContent=s.title[lang]+" · "+s.short[lang];
+  } else {
+    fig.classList.remove("show");
+  }
+  $("stopBody").innerHTML=s.body[lang].map(p=>`<p>${p}</p>`).join("");
+  $("stopNote").textContent=s.note[lang];
+  $("backLbl").textContent=UI[lang].all;
+  $("playState").textContent=UI[lang].listen;
+  $("playHint").textContent=UI[lang].hint;
+  setPlayIcon(false);
+  if(typeof resetProgress==="function") resetProgress();
+  renderChapters(i);
+  $("durTime").textContent = "0:00";
+  chapTimes = []; setActiveChapter(-1);
+  buildLangButtons($("stopLang"), ()=>renderStop(i));
+  // nav
+  const prev=$("prevBtn"), next=$("nextBtn");
+  prev.disabled = i===0; next.disabled = i===STOPS.length-1;
+  $("prevTitle").textContent = i>0 ? STOPS[i-1].title[lang] : "—";
+  $("nextTitle").textContent = i<STOPS.length-1 ? STOPS[i+1].title[lang] : "—";
+  $("prevBtn").querySelector(".lbl").textContent = UI[lang].prev;
+  $("nextBtn").querySelector(".lbl").textContent = UI[lang].next;
+  prev.onclick=()=>goStop(i-1);
+  next.onclick=()=>goStop(i+1);
+}
+
+function goStop(i){
+  stopSpeak();
+  current=i;
+  location.hash = STOPS[i].id;
+}
+
+function showHome(){
+  stopSpeak();
+  current=null;
+  $("home").style.display="block";
+  $("stop").classList.remove("active");
+  window.scrollTo(0,0);
+}
+
+function showStop(i){
+  current=i;
+  renderStop(i);
+  $("home").style.display="none";
+  $("stop").classList.add("active");
+  window.scrollTo(0,0);
+}
+
+// ---- routing via hash (così i QR puntano a #basilica, #museo, ecc.) ----
+function route(){
+  const h=location.hash.replace("#","").toLowerCase();
+  const idx=STOPS.findIndex(s=>s.id===h);
+  if(idx>=0) showStop(idx);
+  else showHome();
+}
+window.addEventListener("hashchange", route);
+
+$("backBtn").onclick=()=>{ location.hash=""; };
+
+// ---- riproduzione audio: prima prova il file MP3, poi ripiega sulla voce sintetica ----
+const audioEl = $("audioEl");
+let speaking = false;       // true se sta parlando la voce sintetica di ripiego
+let usingFile = false;      // true se sta suonando un file MP3
+let chapTimes = [];         // istanti di inizio dei capitoli (in secondi)
+let curChap = -1;           // capitolo attualmente evidenziato
+
+function fmt(s){
+  if(!isFinite(s) || s<0) s=0;
+  const m=Math.floor(s/60), ss=Math.floor(s%60);
+  return m+":"+String(ss).padStart(2,"0");
+}
+
+function setPlayIcon(isPlaying){
+  $("playIcon").innerHTML = isPlaying
+    ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'   // pausa
+    : '<path d="M8 5v14l11-7z"/>';                // play
+  $("playState").textContent = isPlaying ? UI[lang].playing : UI[lang].listen;
+}
+
+function resetProgress(){
+  $("progressFill").style.width = "0%";
+  $("progressThumb").style.left = "0%";
+  $("curTime").textContent = "0:00";
+}
+
+function stopAll(){
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  audioEl.pause();
+  speaking = false; usingFile = false;
+  setPlayIcon(false);
+}
+// alias usato altrove nel codice
+function stopSpeak(){ stopAll(); resetProgress(); setActiveChapter(-1); }
+
+// ---------- CAPITOLI ----------
+function renderChapters(i){
+  const s=STOPS[i];
+  const box=$("chapters"); box.innerHTML="";
+  const labels = s.chapters && s.chapters[lang];
+  if(!labels || !labels.length) return;
+  const head=document.createElement("p");
+  head.className="chapters-label";
+  head.textContent = (lang==="it") ? "Capitoli" : "Chapters";
+  box.appendChild(head);
+  labels.forEach((lab,ci)=>{
+    const row=document.createElement("button");
+    row.className="chapter";
+    row.innerHTML=`<span class="ci">${ci+1}</span><span class="cl">${lab}</span><span class="ct" data-ct="${ci}"></span>`;
+    row.onclick=()=>seekToChapter(ci);
+    box.appendChild(row);
+  });
+}
+
+// Stima (o legge) gli istanti di inizio di ogni capitolo.
+// Se la tappa ha "chapterTimes" usa quelli (tempi precisi inseriti a mano);
+// altrimenti li stima dalla lunghezza dei paragrafi sul totale della traccia.
+function computeChapTimes(){
+  const s=STOPS[current];
+  chapTimes=[];
+  if(!s || !s.chapters || !s.chapters[lang]) return;
+  if(s.chapterTimes && s.chapterTimes[lang]){
+    chapTimes = s.chapterTimes[lang].slice();
+  } else if(audioEl.duration && isFinite(audioEl.duration)){
+    const counts = s.body[lang].map(p=>p.trim().split(/\s+/).length);
+    const total = counts.reduce((a,b)=>a+b,0) || 1;
+    let acc=0;
+    counts.forEach(c=>{ chapTimes.push(audioEl.duration*acc/total); acc+=c; });
+  }
+  updateChapterTimesUI();
+}
+
+function updateChapterTimesUI(){
+  document.querySelectorAll('#chapters .ct').forEach(el=>{
+    const ci=+el.dataset.ct;
+    el.textContent = (chapTimes.length>ci) ? fmt(chapTimes[ci]) : "";
+  });
+}
+
+function setActiveChapter(idx){
+  curChap=idx;
+  document.querySelectorAll('#chapters .chapter').forEach((el,k)=>{
+    el.setAttribute('aria-current', k===idx ? 'true' : 'false');
+  });
+}
+
+function seekToChapter(ci){
+  const s=STOPS[current];
+  if(usingFile){
+    computeChapTimes();
+    if(chapTimes.length>ci) audioEl.currentTime = chapTimes[ci];
+    if(audioEl.paused){ audioEl.play(); setPlayIcon(true); }
+    setActiveChapter(ci);
+  } else if(s.audio && s.audio[lang]){
+    startFileAt(ci);          // prova il file MP3 e salta al capitolo
+  } else {
+    playSynth(ci);            // niente file: voce sintetica dal paragrafo
+  }
+}
+
+function startFileAt(ci){
+  const s=STOPS[current];
+  const src=s.audio && s.audio[lang];
+  if(!src){ playSynth(ci); return; }
+  const doSeek=()=>{
+    computeChapTimes();
+    if(chapTimes.length>ci) audioEl.currentTime = chapTimes[ci];
+    setActiveChapter(ci);
+  };
+  audioEl.src=src;
+  audioEl.play().then(()=>{
+    usingFile=true; speaking=false; setPlayIcon(true);
+    $("playHint").textContent="Voce guida";
+    if(audioEl.readyState>=1) doSeek();
+    else audioEl.addEventListener("loadedmetadata", doSeek, {once:true});
+  }).catch(()=>{
+    usingFile=false;
+    $("playHint").textContent="(anteprima con voce automatica)";
+    playSynth(ci);
+  });
+}
+
+function playSynth(fromIdx=0){
+  const synth = window.speechSynthesis;
+  if(!synth){ $("playHint").textContent = "Voce non supportata su questo browser."; return; }
+  const s = STOPS[current];
+  const paras = s.body[lang].slice(fromIdx);
+  const text = (fromIdx===0 ? s.title[lang] + ". " : "") + paras.join(" ");
+  const u = new SpeechSynthesisUtterance(text);
+  const want = LANGS.find(l=>l.code===lang).voice;
+  u.lang = want;
+  const v = synth.getVoices().find(vc=>vc.lang && vc.lang.toLowerCase().startsWith(want.slice(0,2)));
+  if(v) u.voice = v;
+  u.rate = 0.96; u.pitch = 1.0;
+  u.onend = ()=>{ speaking=false; setPlayIcon(false); setActiveChapter(-1); };
+  u.onerror = ()=>{ speaking=false; setPlayIcon(false); };
+  synth.cancel(); synth.speak(u);
+  speaking = true; usingFile = false; setPlayIcon(true);
+  setActiveChapter(fromIdx);
+}
+
+function togglePlay(){
+  if(current===null) return;
+  // se sta suonando un file MP3 -> play/pausa
+  if(usingFile){
+    if(audioEl.paused){ audioEl.play(); setPlayIcon(true); }
+    else { audioEl.pause(); setPlayIcon(false); }
+    return;
+  }
+  if(speaking){ stopAll(); return; }
+
+  const s = STOPS[current];
+  const src = s.audio && s.audio[lang];
+  if(src){
+    // prova a usare il file MP3
+    audioEl.src = src;
+    audioEl.play().then(()=>{
+      usingFile = true; setPlayIcon(true);
+      $("playHint").textContent = "Voce guida";
+    }).catch(()=>{
+      // file assente o non caricabile -> ripiego sulla voce sintetica
+      usingFile = false;
+      $("playHint").textContent = "(anteprima con voce automatica)";
+      playSynth();
+    });
+  } else {
+    playSynth();
+  }
+}
+
+// ---------- pulsanti del lettore ----------
+$("playBtn").onclick = togglePlay;
+$("back10").onclick = ()=>{ if(usingFile){ audioEl.currentTime = Math.max(0, audioEl.currentTime - 10); } };
+$("fwd10").onclick  = ()=>{ if(usingFile && audioEl.duration){ audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + 10); } };
+$("stopBtn").onclick = ()=>{ stopAll(); audioEl.currentTime = 0; resetProgress(); setActiveChapter(-1); };
+
+// ---------- eventi del lettore audio ----------
+audioEl.addEventListener("loadedmetadata", ()=>{
+  $("durTime").textContent = fmt(audioEl.duration);
+  computeChapTimes();
+});
+audioEl.addEventListener("timeupdate", ()=>{
+  if(audioEl.duration){
+    const pct = audioEl.currentTime/audioEl.duration*100;
+    $("progressFill").style.width = pct + "%";
+    $("progressThumb").style.left = pct + "%";
+    $("curTime").textContent = fmt(audioEl.currentTime);
+    let idx=-1;
+    for(let k=0;k<chapTimes.length;k++){ if(audioEl.currentTime + 0.3 >= chapTimes[k]) idx=k; }
+    if(idx!==curChap) setActiveChapter(idx);
+  }
+});
+audioEl.addEventListener("ended", ()=>{ usingFile=false; setPlayIcon(false); resetProgress(); setActiveChapter(-1); });
+
+// ---------- barra di avanzamento: clic e trascinamento per scegliere il punto ----------
+let dragging=false;
+function seekFromEvent(e){
+  if(!usingFile || !audioEl.duration) return;
+  const r=$("progressWrap").getBoundingClientRect();
+  let x=(e.clientX - r.left)/r.width;
+  x=Math.max(0, Math.min(1, x));
+  audioEl.currentTime = x*audioEl.duration;
+}
+$("progressWrap").addEventListener("pointerdown", e=>{ dragging=true; seekFromEvent(e); });
+window.addEventListener("pointermove", e=>{ if(dragging) seekFromEvent(e); });
+window.addEventListener("pointerup", ()=>{ dragging=false; });
+
+if(window.speechSynthesis){ window.speechSynthesis.onvoiceschanged = ()=>{}; }
+
+// ---- avvio ----
+renderHome();
+route();
+</script>
+</body>
+</html>

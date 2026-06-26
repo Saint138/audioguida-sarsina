@@ -1,0 +1,18 @@
+FILE AUDIO — Audioguida di Sarsina
+===================================
+
+Metti qui dentro gli MP3 generati con ElevenLabs, con ESATTAMENTE questi nomi
+(tutto minuscolo). I nomi devono combaciare o la pagina non li trova.
+
+  basilica_it.mp3     basilica_en.mp3
+  catena_it.mp3       catena_en.mp3
+  museo_it.mp3        museo_en.mp3
+  plauto_it.mp3       plauto_en.mp3
+
+- "_it" = traccia in italiano, "_en" = traccia in inglese.
+- Formato consigliato: MP3 (va benissimo l'export standard di ElevenLabs).
+- Finché un file manca, quella tappa userà automaticamente la voce
+  sintetica del telefono (utile come ripiego, ma la voce ElevenLabs è meglio).
+
+Il testo da incollare in ElevenLabs è quello che vedi in ogni tappa
+dell'audioguida (campo "body" nel file audioguida.html).
